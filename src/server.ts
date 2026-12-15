@@ -1,0 +1,1 @@
+import { createApp } from "./app.js";\n\nconst port = Number(process.env.PORT ?? 3000);\nconst app = createApp();\n\napp.listen(port, () => {\n  console.log(\`PulseOps Platform listening on http://localhost:\${port}\`);\n});\n
