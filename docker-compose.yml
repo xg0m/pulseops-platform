@@ -1,0 +1,28 @@
+services:
+  pulseops:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - AUTH_SECRET=change-me-in-production
+      - DATABASE_URL=postgres://pulseops:pulseops@postgres:5432/pulseops
+      - REDIS_URL=redis://redis:6379
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_USER=pulseops
+      - POSTGRES_PASSWORD=pulseops
+      - POSTGRES_DB=pulseops
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+
+volumes:
+  pg_data:
